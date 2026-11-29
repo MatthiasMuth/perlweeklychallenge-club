@@ -12,28 +12,27 @@ use v5.36;
 
 use Math::BigRat;
 
-sub fractional_addition_substraction_bigrat( $expr ) {
+sub fractional_addition_substraction_BigRat( $expr ) {
     my $fraction = Math::BigRat->bzero;
     $fraction->badd( $& )
         while $expr =~ m<[+-]?\d+/\d+>g;
-    my $result = $fraction->bstr;
-    return $result =~ m</> ? $result : "$result/1";
+    return $fraction->bstr . ( $fraction->is_int ? "/1" : "" );
 }
 
-use Math::Prime::Util qw( lcm gcd );
+use Math::Prime::Util qw( gcd );
 
-sub fractional_addition_substraction( $expr ) {
-    my $r = [ 0, 1 ];
+sub fractional_addition_substraction_own( $expr ) {
+    my $fraction = [ 0, 1 ];
     while ( $expr =~ m<([+-]?\d+)/(\d+)>g ) {
         # Add the fraction.
-        $r = [ $r->[0] * $2 + $1 * $r->[1],
-               $r->[1] * $2 ];
+        $fraction = [ $fraction->[0] * $2 + $1 * $fraction->[1],
+                      $fraction->[1] * $2 ];
         # Reduce the fraction.
-        my $gcd = gcd( $r->@* );
+        my $gcd = gcd( $fraction->@* );
         $_ /= $gcd
-            for $r->@*;
+            for $fraction->@*;
     }
-    return join "/", $r->@*;
+    return "$fraction->[0]/$fraction->[1]";
 }
 
 use lib qw( . ../../../lib );
