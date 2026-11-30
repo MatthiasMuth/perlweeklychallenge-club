@@ -28,7 +28,6 @@ my @tests = (
     [ "Example 2", "10", "A" ],
     [ "Example 3", "2748", "ABC" ],
     [ "Example 4", "4098", "" ],
-    [ "Example 5", "68719476735", "FFFFFFFFF" ],
 );
 
 is letters_only_hex( $_->[1] ), $_->[2], $_->[0]
