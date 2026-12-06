@@ -11,8 +11,8 @@
 use v5.36;
 
 sub letters_only_hex( $expr ) {
-    my @results;
-    return @results;
+    my $result = sprintf( "%X", $expr ) =~ s/0/O/gr =~ s/1/I/gr;
+    return $result =~ /[^A-FIO]/ ? "" : $result; 
 }
 
 use lib qw( . ../../../lib );

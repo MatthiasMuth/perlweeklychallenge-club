@@ -11,8 +11,12 @@
 use v5.36;
 
 sub circular_string_rotations( $str, $directions ) {
-    my @results;
-    return @results;
+    for my ( $dir, $amount ) ( map $_->@*, $directions->@* ) {
+        $amount %= length( $str );
+        my $length_to_move = $dir ? length( $str ) - $amount : $amount;
+        $str .= substr( $str, 0, $length_to_move, "" );
+    }
+    return $str;
 }
 
 use lib qw( . ../../../lib );
@@ -24,6 +28,10 @@ my @tests = (
     [ "Example 3", ["coding", [[0, 4], [1, 2]]], "dingco" ],
     [ "Example 4", ["xyz", [[0, 2], [0, 2], [1, 1]]], "xyz" ],
     [ "Example 5", ["z", [[0, 5], [1, 9]]], "z" ],
+    [ "Own Test 1", ["abcdefg", [[0, 7]]], "abcdefg" ],
+    [ "Own Test 2", ["abcdefg", [[1, 7]]], "abcdefg" ],
+    [ "Own Test 3", ["abcdefg", [[0, 8]]], "bcdefga" ],
+    [ "Own Test 4", ["abcdefg", [[1, 8]]], "gabcdef" ],
 );
 
 run( "circular_string_rotations", \@tests );
