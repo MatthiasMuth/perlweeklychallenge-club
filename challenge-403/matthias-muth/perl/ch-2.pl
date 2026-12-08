@@ -9,10 +9,14 @@
 #
 
 use v5.36;
+use builtin qw( indexed );
 
 sub balanced_number( $num ) {
-    my @results;
-    return @results;
+    my $balance = 0;
+    for my ( $index, $digit ) ( indexed split "", $num ) {
+        $balance += $index %2 == 0 ? $digit : -$digit;
+    }
+    return $balance == 0;
 }
 
 use lib qw( . ../../../lib );
