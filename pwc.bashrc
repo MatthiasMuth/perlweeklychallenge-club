@@ -41,9 +41,7 @@ pwc() {
                                 _pwc_announce=1
                                 challenge="$1"
                                 ;;
-            h | home )          _pwc_cd_to="$pwc"
-                                _pwc_git_status_for=""
-                                ;;
+            h | home )          _pwc_cd_to="$pwc" ;;
             c | challenge )     _pwc_cd_to="$_pwc_challenge"
                                 _pwc_announce=1
                                 ;;
@@ -56,7 +54,9 @@ pwc() {
                                 _pwc_git_status_for=".."
                                 ;;
             d | download* )     _pwc_cd_to="$pwc/download_challenge" ;;
-            w | weekly* )       _pwc_cd_to="$pwc/weekly_check" ;;
+            w | weekly* )       _pwc_cd_to="$pwc/weekly_check"
+                                _pwc_git_status_for=""
+                                ;;
             e | edit )          _pwc_edit="$_pwc_github_repo/edit/dev"
                                 _pwc_dir="${_pwc_challenge#$pwc/}"
                                 echo "$_pwc_edit/$_pwc_dir/README.md"
@@ -77,5 +77,6 @@ pwc() {
         echo ""
     fi
     cd "${_pwc_cd_to:-$pwc}"
-    git status $_pwc_git_status_for
+    [ "$_pwc_git_status_for" ] && git status $_pwc_git_status_for || true
+
 }
