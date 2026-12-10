@@ -466,7 +466,7 @@ sub extract_tests( $task_text ) {
                 ( $+{no_paren} || $+{par_list} ) ? "[ $data ]" : $data;
             %debug and dsay "input eval ", pp( $eval_string );
             push @{$tests[-1]{VARIABLE_NAMES}}, $var_name;
-            $tests[-1]{INPUT_SOURCE} = $eval_string;
+            push @{$tests[-1]{INPUT_SOURCE}}, $eval_string;
             push @{$tests[-1]{INPUT}}, eval( $eval_string );
         };
 
@@ -506,7 +506,7 @@ sub extract_tests( $task_text ) {
                 my $eval_string = $+{no_paren} ? "( $_ )" : $_;
                 %debug and dsay
                     "output eval (list of lists) ", pp( $eval_string );
-                $tests[-1]{OUTPUT_SOURCE} = $eval_string;
+                push @{$tests[-1]{OUTPUT_SOURCE}}, $eval_string;
                 push @{$tests[-1]{OUTPUT}}, eval( $eval_string );
                 next;
             }
@@ -524,7 +524,7 @@ sub extract_tests( $task_text ) {
             my $eval_string = $+{no_paren} ? "( $_ )" : $_;
             %debug and dsay "output eval ", pp( $eval_string );
             unless ( $_ eq '[]' ) {
-                $tests[-1]{OUTPUT_SOURCE} = $eval_string;
+                push @{$tests[-1]{OUTPUT_SOURCE}}, $eval_string;
                 push @{$tests[-1]{OUTPUT}}, eval( $eval_string );
             }
         };

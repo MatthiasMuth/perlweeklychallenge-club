@@ -860,23 +860,24 @@ use Data::Dump::Filtered qw( dump_filtered );
 
 sub pp_quoted( $obj, $source //= "" ) {
     local $d_area = "quoted";
-    %debug and dsay "pp_quoted( ", pp( $obj ), ", <$source> )";
+    %debug and dsay "pp_quoted( ", pp( $obj ), ", ", pp( $source ), " )";
 
     # Shortcuts:
     # If there is no string literal that contains a number, we can let
     # pp do all the work.
-    unless ( $source =~ /"[+-]?\d+"|'[+-]?\d+'/ ) {
-        dsay "shortcut: no quoted number";
-        return pp $obj;
+    unless ( 1 || $source =~ /"[+-]?\d+"|'[+-]?\d+'/ ) {
+        %debug and dsay "shortcut: no quoted number";
+        my $result = pp $obj;
+        %debug and dsay "pp_quoted returns '$result'";
+        return $result;
     }
 
     # Enumerate all literals, and tag them with their representation type.
     my @quote_types;
-    while ( $source =~ /
-        (?<q>   ' ) (?: [^'\\]*+  | \\. )* '
+    for ( ref $source ? $source->@* : $source ) {
+        m/(?<q>   ' ) (?: [^'\\]*+  | \\. )* '
         | (?<q> " ) (?: [^"\\]*+  | \\. )* "
-        | (?<q>   ) [+-]?\d+(?:\.\d+)? /xg )
-    { 
+        | (?<q>   ) [+-]?\d+(?:\.\d+)? /x;
         push @quote_types, $+{q};
     }
     %debug and dsay "    quote types: ", pp @quote_types;
@@ -889,7 +890,7 @@ sub pp_quoted( $obj, $source //= "" ) {
             %debug and dsay "        returning $quote$$obj$quote";
             return { dump => "$quote$$obj$quote" };
         }
-        %debug and dsay "    unfiltered: $obj";
+        # %debug and dsay "    unfiltered: ", pp $obj;
         return undef;
     };
 
@@ -981,17 +982,18 @@ sub generate_testing_code( $template, $task_data ) {
     my $test_data = join "\n", 
         "my \@tests = (",
         ( map {
-            dsay ":quoted", "test:";
-            dsay ":quoted", "    ", pp $_;
+            %debug and dsay ":quoted", "test for \@tests:";
+            %debug and dsay ":quoted", "    ", pp $_;
             my ( $name, $input, $expected ) = (
                 pp( $_->{TEST} ),
                 pp_quoted(
-                    $single_scalar_input ? $_->{INPUT}->[0] : $_->{INPUT},
-                    $_->{INPUT_SOURCE} ),
+                    $single_scalar_input
+                    ? ( $_->{INPUT}->[0], $_->{INPUT_SOURCE} )
+                    : ( $_->{INPUT}, $_->{INPUT_SOURCE} ) ),
                 $single_scalar_output
                 ? $_->{OUTPUT}[0] =~ /^(?:(t)rue|(f)alse)$/i
                     ? uc( $1 || $2 )
-                    : pp_quoted( $_->{OUTPUT}->[0], $_->{OUTPUT_SOURCE} )
+                    : pp_quoted( $_->{OUTPUT}->[0], $_->{OUTPUT_SOURCE}->[0] )
                 : pp_quoted( $_->{OUTPUT}, $_->{OUTPUT_SOURCE} )
             );
             my $line = "    [ $name, $input, $expected ],";
@@ -1015,6 +1017,8 @@ sub generate_testing_code( $template, $task_data ) {
         ( map {
             chomp ( my $entry = $templates->{json}{json_example} );
             my $indent = $templates->{json}{indent};
+            %debug and dsay ":quoted", "test for json:";
+            %debug and dsay ":quoted", "    ", pp $_;
             my ( $name, $input, $output ) = (
                 pp( $_->{TEST} ),
                 pp_quoted( $_->{INPUT}, $_->{INPUT_SOURCE} ),
@@ -1034,6 +1038,7 @@ sub generate_testing_code( $template, $task_data ) {
             );
             $entry =~ s/<$_>/$substitutions{$_}/g
                 for keys %substitutions;
+            %debug and dsay ":quoted", "entry: ", pp $entry;
             $entry;
         } @tests );
     dsay ":json", "json example data:\n", $json_example_data;
