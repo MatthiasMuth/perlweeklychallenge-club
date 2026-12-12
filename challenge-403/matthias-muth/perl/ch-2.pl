@@ -8,13 +8,13 @@
 #       Perl solution by Matthias Muth.
 #
 
-use v5.36;
+use v5.40;
 use builtin qw( indexed );
 
 sub balanced_number( $num ) {
     my $balance = 0;
     for my ( $index, $digit ) ( indexed split "", $num ) {
-        $balance += $index %2 == 0 ? $digit : -$digit;
+        $balance += $index % 2 == 0 ? $digit : -$digit;
     }
     return $balance == 0;
 }
