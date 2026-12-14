@@ -8,15 +8,15 @@
             "data" : [
                [
                   "Perl",
-                  2200
+                  2241
                ],
                [
                   "Raku",
-                  1013
+                  1032
                ],
                [
                   "Blog",
-                  799
+                  812
                ]
             ],
             "id" : "2026",
@@ -52,7 +52,7 @@
                ],
                [
                   "Blog",
-                  1260
+                  1261
                ]
             ],
             "id" : "2024",
@@ -169,7 +169,7 @@
             {
                "drilldown" : "2026",
                "name" : "2026",
-               "y" : 4012
+               "y" : 4085
             },
             {
                "drilldown" : "2025",
@@ -179,7 +179,7 @@
             {
                "drilldown" : "2024",
                "name" : "2024",
-               "y" : 5577
+               "y" : 5578
             },
             {
                "drilldown" : "2023",
@@ -211,7 +211,7 @@
       }
    ],
    "subtitle" : {
-      "text" : "Click the columns to drilldown the language breakdown. Last updated at 2026-12-07 00:52:52 GMT"
+      "text" : "Click the columns to drilldown the language breakdown. Last updated at 2026-12-14 06:09:08 GMT"
    },
    "title" : {
       "text" : "The Weekly Challenge Language"

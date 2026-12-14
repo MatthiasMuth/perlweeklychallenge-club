@@ -31,7 +31,7 @@
             8,
             0,
             0,
-            163,
+            165,
             6,
             3,
             0,
@@ -39,7 +39,7 @@
             0,
             0,
             9,
-            400
+            402
          ],
          "name" : "Perl"
       },
@@ -101,7 +101,7 @@
             0,
             0,
             0,
-            143,
+            145,
             0,
             0,
             0,
@@ -109,13 +109,13 @@
             13,
             0,
             0,
-            186
+            187
          ],
          "name" : "Blog"
       }
    ],
    "subtitle" : {
-      "text" : "[Champions: 30] Last updated at 2026-12-07 00:52:52 GMT"
+      "text" : "[Champions: 30] Last updated at 2026-12-14 06:09:08 GMT"
    },
    "title" : {
       "text" : "The Weekly Challenge [2019 - 2026]"
