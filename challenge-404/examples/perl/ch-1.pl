@@ -26,7 +26,7 @@ use Test2::V0 qw( -no_srand );
 my @tests = (
     [ "Example 1", "algorithm", "lgrthm" ],
     [ "Example 2", "uoiea", "" ],
-    [ "Example 3", "rhythms", "rythms" ],
+    [ "Example 3", "rhythms", "rhythms" ],
     [ "Example 4", "baaabaa", "bb" ],
     [ "Example 5", "z", "z" ],
 );
