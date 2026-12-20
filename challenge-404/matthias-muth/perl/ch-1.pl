@@ -10,6 +10,10 @@
 
 use v5.36;
 
+sub vowel_extractor_s( $str ) {
+    return $str =~ s/[aeiou]//gr;
+}
+
 sub vowel_extractor( $str ) {
     return $str =~ tr/aeiou//dr;
 }
@@ -25,7 +29,7 @@ my @tests = (
     [ "Example 5", "z", "z" ],
 );
 
-run( "vowel_extractor", \@tests );
+run( "vowel_extractor", \@tests, [ "abcdefghijklmnopqrstuvwxyz" x 100 ] );
 
 __END__
 is vowel_extractor( $_->[1] ), $_->[2], $_->[0]

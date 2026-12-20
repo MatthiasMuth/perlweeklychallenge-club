@@ -1,4 +1,5 @@
-# Challenge 404 tasks: Vowel Extractor - Total Distance
+# Totally Extracted
+
 **Challenge 404 solutions in Perl by Matthias Muth**
 
 ## Task 1: Vowel Extractor
@@ -45,12 +46,47 @@
 > Output: "z"
 > ```
 
+I know. There is more than one way to do it.
 
-Lorem ipsum dolor sit amet...
+But would any Perl programmer *not* use regular expressions for this task?
+
+This is the obvious solution that comes to mind first:
 
 ```perl
-sub vowel_extractor() {
-    ...;
+    return $str =~ s/[aeiou]//gr;
+```
+
+But then again: There have to be other ways.
+And there is at least one that might be even more appropriate here:
+
+```perl
+    return $str =~ tr/aeiou//dr;
+```
+
+The `tr///` operator, officially called *Transliteration Quote-Like Operator* in [perldoc](https://perldoc.perl.org/perlop#Transliteration-Quote-Like-Operators), actually is *not* a regular expression operator.
+
+`s///` has to start up the regular expression engine for each call,
+which is not the case for `tr///`.
+My expectation thus was that that `tr///` would be faster than `s///`.
+
+I ran a little benchmark, using a string of 2600 characters
+(`"abcdefghijklmnopqrstuvwxyz" x 100`)
+as the parameter for the two versions of the `vowel_extractor` function.
+This is the result:
+
+```text
+                       Rate  vowel_extractor_s vowel_extractor_tr
+vowel_extractor_s   39010/s                 --               -94%
+vowel_extractor_tr 637155/s              1533%                 --
+```
+
+So no doubt, `tr///` is *much* faster than `s///`.<br/>And that makes this my complete solution for this task:
+
+```perl
+use v5.36;
+
+sub vowel_extractor( $str ) {
+    return $str =~ tr/aeiou//dr;
 }
 ```
 
@@ -118,12 +154,55 @@ sub vowel_extractor() {
 > Total distance = 1 + 1 + 1 = 3
 > ```
 
+I first set up a lookup hash for the positions of the keyboard keys. This way, I don't need to use `index(...)` to look for a position every time I process a character.
 
-Lorem ipsum dolor sit amet...
+A typical idiom for setting up a hash with indexes uses a `map` call:
 
 ```perl
-sub total_distance() {
-    ...;
+    my %pos = map { substr( "qwertyuiopasdfghjklzxcvbnm", $_, 1 ) => $_ } 0..25;
+```
+
+There also is a nice and elegant way that uses a hash slice assignment. But this needs two statements, one for declaring the hash, one for assigning the values:
+
+```perl
+    my %pos;
+    @pos{ split //, "qwertyuiopasdfghjklzxcvbnm" } = 0..25;
+```
+
+With `use feature declared_refs`  (available since Perl 5.26, but still in 'experimental' status as of Perl 5.44), both the declaration and the assignment can be written in a single statement (even though you have to add two lines to your boilerplate code):
+
+```perl
+    use feature 'declared_refs';
+    no warnings 'experimental::declared_refs';
+
+    ( my \%pos )->@{ split "", "qwertyuiopasdfghjklzxcvbnm" } = 0..25;
+```
+
+Now, with the position lookup in place, the total distance can be calculated as the sum of the differences in distance between each key's position and its predecessor's.
+
+Walking through the keys, and having each key's predecessor accessible at the same time is a perfect use case for the `slide` function from `List::MoreUteils`. The predecessor and the key itself are available as special variables `$a`  and `$b` in `slide`'s code block. The distance between the two keys therefore is `abs( $pos{$b} - $pos{$a} )`.
+
+As the first key doesn't have a predecessor, but the starting position is defined to be on the keyboard's  `q` key, we prepend a `"q"` to the sequence of keys before 'sliding' through them.
+
+Now the result can be returned in one statement:
+
+```perl
+    return sum( slide { abs( $pos{$b} - $pos{$a} ) } "q", split "", $str);
+```
+
+This completes my solution for this task:
+
+```perl
+use v5.36;
+use feature 'declared_refs';
+no warnings 'experimental::declared_refs';
+
+use List::Util qw( sum );
+use List::MoreUtils qw( slide );
+
+sub total_distance( $str ) {
+    ( my \%pos )->@{ split "", "qwertyuiopasdfghjklzxcvbnm" } = 0..25;
+    return sum( slide { abs( $pos{$b} - $pos{$a} ) } "q", split "", $str);
 }
 ```
 
