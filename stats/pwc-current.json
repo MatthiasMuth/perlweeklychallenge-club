@@ -21,6 +21,10 @@
                   2
                ],
                [
+                  "Raku",
+                  2
+               ],
+               [
                   "Blog",
                   1
                ]
@@ -161,16 +165,6 @@
                [
                   "Perl",
                   2
-               ]
-            ],
-            "id" : "Matt Martini",
-            "name" : "Matt Martini"
-         },
-         {
-            "data" : [
-               [
-                  "Perl",
-                  2
                ],
                [
                   "Blog",
@@ -230,25 +224,21 @@
                ],
                [
                   "Blog",
-                  2
-               ]
-            ],
-            "id" : "Reinier Maliepaard",
-            "name" : "Reinier Maliepaard"
-         },
-         {
-            "data" : [
-               [
-                  "Perl",
-                  2
-               ],
-               [
-                  "Blog",
                   1
                ]
             ],
             "id" : "Robbie Hatley",
             "name" : "Robbie Hatley"
+         },
+         {
+            "data" : [
+               [
+                  "Raku",
+                  2
+               ]
+            ],
+            "id" : "Robert Ransbottom",
+            "name" : "Robert Ransbottom"
          },
          {
             "data" : [
@@ -275,12 +265,12 @@
                   2
                ],
                [
-                  "Blog",
-                  1
+                  "Raku",
+                  2
                ]
             ],
-            "id" : "Simon Green",
-            "name" : "Simon Green"
+            "id" : "Ulrich Rieke",
+            "name" : "Ulrich Rieke"
          },
          {
             "data" : [
@@ -318,7 +308,7 @@
             {
                "drilldown" : "Ali Moradi",
                "name" : "Ali Moradi",
-               "y" : 3
+               "y" : 5
             },
             {
                "drilldown" : "Arne Sommer",
@@ -371,11 +361,6 @@
                "y" : 2
             },
             {
-               "drilldown" : "Matt Martini",
-               "name" : "Matt Martini",
-               "y" : 2
-            },
-            {
                "drilldown" : "Matthias Muth",
                "name" : "Matthias Muth",
                "y" : 3
@@ -396,14 +381,14 @@
                "y" : 2
             },
             {
-               "drilldown" : "Reinier Maliepaard",
-               "name" : "Reinier Maliepaard",
-               "y" : 4
-            },
-            {
                "drilldown" : "Robbie Hatley",
                "name" : "Robbie Hatley",
                "y" : 3
+            },
+            {
+               "drilldown" : "Robert Ransbottom",
+               "name" : "Robert Ransbottom",
+               "y" : 2
             },
             {
                "drilldown" : "Roger Bell_West",
@@ -411,9 +396,9 @@
                "y" : 5
             },
             {
-               "drilldown" : "Simon Green",
-               "name" : "Simon Green",
-               "y" : 3
+               "drilldown" : "Ulrich Rieke",
+               "name" : "Ulrich Rieke",
+               "y" : 4
             },
             {
                "drilldown" : "Wanderdoc",
@@ -421,14 +406,14 @@
                "y" : 2
             }
          ],
-         "name" : "The Weekly Challenge - 403"
+         "name" : "The Weekly Challenge - 404"
       }
    ],
    "subtitle" : {
-      "text" : "[Champions: 22] Last updated at 2026-12-14 06:09:08 GMT"
+      "text" : "[Champions: 21] Last updated at 2026-12-21 04:40:26 GMT"
    },
    "title" : {
-      "text" : "The Weekly Challenge - 403"
+      "text" : "The Weekly Challenge - 404"
    },
    "tooltip" : {
       "followPointer" : 1,

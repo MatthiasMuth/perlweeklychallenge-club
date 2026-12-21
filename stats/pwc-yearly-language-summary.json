@@ -8,15 +8,15 @@
             "data" : [
                [
                   "Perl",
-                  2241
+                  2275
                ],
                [
                   "Raku",
-                  1032
+                  1056
                ],
                [
                   "Blog",
-                  812
+                  821
                ]
             ],
             "id" : "2026",
@@ -116,15 +116,15 @@
             "data" : [
                [
                   "Perl",
-                  2709
+                  2715
                ],
                [
                   "Raku",
-                  1722
+                  1728
                ],
                [
                   "Blog",
-                  824
+                  827
                ]
             ],
             "id" : "2020",
@@ -134,15 +134,15 @@
             "data" : [
                [
                   "Perl",
-                  1982
+                  1984
                ],
                [
                   "Raku",
-                  1102
+                  1104
                ],
                [
                   "Blog",
-                  516
+                  517
                ]
             ],
             "id" : "2019",
@@ -169,7 +169,7 @@
             {
                "drilldown" : "2026",
                "name" : "2026",
-               "y" : 4085
+               "y" : 4152
             },
             {
                "drilldown" : "2025",
@@ -199,19 +199,19 @@
             {
                "drilldown" : "2020",
                "name" : "2020",
-               "y" : 5255
+               "y" : 5270
             },
             {
                "drilldown" : "2019",
                "name" : "2019",
-               "y" : 3600
+               "y" : 3605
             }
          ],
          "name" : "The Weekly Challenge Languages"
       }
    ],
    "subtitle" : {
-      "text" : "Click the columns to drilldown the language breakdown. Last updated at 2026-12-14 06:09:08 GMT"
+      "text" : "Click the columns to drilldown the language breakdown. Last updated at 2026-12-21 04:40:26 GMT"
    },
    "title" : {
       "text" : "The Weekly Challenge Language"

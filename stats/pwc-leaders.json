@@ -8,15 +8,15 @@
             "data" : [
                [
                   "Perl",
-                  786
+                  796
                ],
                [
                   "Raku",
-                  786
+                  796
                ],
                [
                   "Blog",
-                  393
+                  398
                ]
             ],
             "id" : "Jaldhar H. Vyas",
@@ -40,15 +40,15 @@
             "data" : [
                [
                   "Perl",
-                  760
+                  762
                ],
                [
                   "Raku",
-                  698
+                  700
                ],
                [
                   "Blog",
-                  382
+                  383
                ]
             ],
             "id" : "Roger Bell_West",
@@ -80,11 +80,11 @@
                ],
                [
                   "Raku",
-                  803
+                  805
                ],
                [
                   "Blog",
-                  402
+                  403
                ]
             ],
             "id" : "Arne Sommer",
@@ -94,11 +94,11 @@
             "data" : [
                [
                   "Perl",
-                  690
+                  692
                ],
                [
                   "Raku",
-                  652
+                  654
                ],
                [
                   "Blog",
@@ -112,11 +112,11 @@
             "data" : [
                [
                   "Perl",
-                  635
+                  637
                ],
                [
                   "Raku",
-                  638
+                  640
                ]
             ],
             "id" : "Ulrich Rieke",
@@ -126,7 +126,7 @@
             "data" : [
                [
                   "Perl",
-                  804
+                  806
                ],
                [
                   "Raku",
@@ -134,7 +134,7 @@
                ],
                [
                   "Blog",
-                  247
+                  248
                ]
             ],
             "id" : "Lubos Kolouch",
@@ -144,11 +144,11 @@
             "data" : [
                [
                   "Perl",
-                  793
+                  795
                ],
                [
                   "Blog",
-                  187
+                  188
                ]
             ],
             "id" : "Jorg Sommrey",
@@ -194,7 +194,7 @@
             "data" : [
                [
                   "Perl",
-                  793
+                  795
                ],
                [
                   "Blog",
@@ -222,6 +222,24 @@
             "data" : [
                [
                   "Perl",
+                  316
+               ],
+               [
+                  "Raku",
+                  316
+               ],
+               [
+                  "Blog",
+                  159
+               ]
+            ],
+            "id" : "Packy Anderson",
+            "name" : "Packy Anderson"
+         },
+         {
+            "data" : [
+               [
+                  "Perl",
                   398
                ],
                [
@@ -231,24 +249,6 @@
             ],
             "id" : "Thomas Kohler",
             "name" : "Thomas Kohler"
-         },
-         {
-            "data" : [
-               [
-                  "Perl",
-                  314
-               ],
-               [
-                  "Raku",
-                  314
-               ],
-               [
-                  "Blog",
-                  158
-               ]
-            ],
-            "id" : "Packy Anderson",
-            "name" : "Packy Anderson"
          },
          {
             "data" : [
@@ -318,7 +318,7 @@
                ],
                [
                   "Raku",
-                  664
+                  666
                ],
                [
                   "Blog",
@@ -350,15 +350,15 @@
             "data" : [
                [
                   "Perl",
-                  357
+                  359
                ],
                [
                   "Raku",
-                  115
+                  117
                ],
                [
                   "Blog",
-                  143
+                  144
                ]
             ],
             "id" : "Ali Moradi",
@@ -368,7 +368,7 @@
             "data" : [
                [
                   "Perl",
-                  530
+                  532
                ],
                [
                   "Blog",
@@ -400,11 +400,11 @@
             "data" : [
                [
                   "Perl",
-                  402
+                  404
                ],
                [
                   "Blog",
-                  187
+                  188
                ]
             ],
             "id" : "Robbie Hatley",
@@ -414,11 +414,11 @@
             "data" : [
                [
                   "Perl",
-                  360
+                  362
                ],
                [
                   "Blog",
-                  153
+                  154
                ]
             ],
             "id" : "Matthias Muth",
@@ -428,11 +428,11 @@
             "data" : [
                [
                   "Perl",
-                  442
+                  444
                ],
                [
                   "Raku",
-                  66
+                  68
                ],
                [
                   "Blog",
@@ -446,11 +446,11 @@
             "data" : [
                [
                   "Perl",
-                  245
+                  247
                ],
                [
                   "Raku",
-                  177
+                  179
                ],
                [
                   "Blog",
@@ -484,7 +484,7 @@
             "data" : [
                [
                   "Perl",
-                  465
+                  467
                ],
                [
                   "Blog",
@@ -498,7 +498,7 @@
             "data" : [
                [
                   "Raku",
-                  452
+                  454
                ],
                [
                   "Blog",
@@ -548,7 +548,7 @@
             "data" : [
                [
                   "Perl",
-                  436
+                  438
                ]
             ],
             "id" : "Peter Meszaros",
@@ -582,7 +582,7 @@
             "data" : [
                [
                   "Perl",
-                  215
+                  217
                ],
                [
                   "Blog",
@@ -805,7 +805,7 @@
             {
                "drilldown" : "Jaldhar H. Vyas",
                "name" : "1: Jaldhar H. Vyas",
-               "y" : 3930
+               "y" : 3980
             },
             {
                "drilldown" : "Luca Ferrari",
@@ -815,7 +815,7 @@
             {
                "drilldown" : "Roger Bell_West",
                "name" : "3: Roger Bell_West",
-               "y" : 3680
+               "y" : 3690
             },
             {
                "drilldown" : "Laurent Rosenfeld",
@@ -825,27 +825,27 @@
             {
                "drilldown" : "Arne Sommer",
                "name" : "5: Arne Sommer",
-               "y" : 2716
+               "y" : 2722
             },
             {
                "drilldown" : "Athanasius",
                "name" : "6: Athanasius",
-               "y" : 2692
+               "y" : 2700
             },
             {
                "drilldown" : "Ulrich Rieke",
                "name" : "7: Ulrich Rieke",
-               "y" : 2546
+               "y" : 2554
             },
             {
                "drilldown" : "Lubos Kolouch",
                "name" : "8: Lubos Kolouch",
-               "y" : 2212
+               "y" : 2218
             },
             {
                "drilldown" : "Jorg Sommrey",
                "name" : "9: Jorg Sommrey",
-               "y" : 1960
+               "y" : 1966
             },
             {
                "drilldown" : "W. Luis Mochan",
@@ -860,7 +860,7 @@
             {
                "drilldown" : "E. Choroba",
                "name" : "12: E. Choroba",
-               "y" : 1704
+               "y" : 1708
             },
             {
                "drilldown" : "Simon Green",
@@ -868,14 +868,14 @@
                "y" : 1644
             },
             {
-               "drilldown" : "Thomas Kohler",
-               "name" : "14: Thomas Kohler",
-               "y" : 1578
+               "drilldown" : "Packy Anderson",
+               "name" : "14: Packy Anderson",
+               "y" : 1582
             },
             {
-               "drilldown" : "Packy Anderson",
-               "name" : "15: Packy Anderson",
-               "y" : 1572
+               "drilldown" : "Thomas Kohler",
+               "name" : "15: Thomas Kohler",
+               "y" : 1578
             },
             {
                "drilldown" : "Peter Campbell Smith",
@@ -900,7 +900,7 @@
             {
                "drilldown" : "Mark Anderson",
                "name" : "20: Mark Anderson",
-               "y" : 1380
+               "y" : 1384
             },
             {
                "drilldown" : "Colin Crain",
@@ -910,12 +910,12 @@
             {
                "drilldown" : "Ali Moradi",
                "name" : "22: Ali Moradi",
-               "y" : 1230
+               "y" : 1240
             },
             {
                "drilldown" : "Bob Lied",
                "name" : "23: Bob Lied",
-               "y" : 1212
+               "y" : 1216
             },
             {
                "drilldown" : "Feng Chang",
@@ -925,22 +925,22 @@
             {
                "drilldown" : "Robbie Hatley",
                "name" : "25: Robbie Hatley",
-               "y" : 1178
+               "y" : 1184
             },
             {
                "drilldown" : "Matthias Muth",
                "name" : "26: Matthias Muth",
-               "y" : 1038
+               "y" : 1044
             },
             {
                "drilldown" : "David Ferrone",
                "name" : "27: David Ferrone",
-               "y" : 1036
+               "y" : 1044
             },
             {
                "drilldown" : "Mohammad Sajid Anwar",
                "name" : "28: Mohammad Sajid Anwar",
-               "y" : 1006
+               "y" : 1014
             },
             {
                "drilldown" : "Jan Krnavek",
@@ -955,12 +955,12 @@
             {
                "drilldown" : "Wanderdoc",
                "name" : "31: Wanderdoc",
-               "y" : 934
+               "y" : 938
             },
             {
                "drilldown" : "Robert Ransbottom",
                "name" : "32: Robert Ransbottom",
-               "y" : 908
+               "y" : 912
             },
             {
                "drilldown" : "Cheok-Yin Fung",
@@ -975,7 +975,7 @@
             {
                "drilldown" : "Peter Meszaros",
                "name" : "35: Peter Meszaros",
-               "y" : 872
+               "y" : 876
             },
             {
                "drilldown" : "Duncan C. White",
@@ -990,7 +990,7 @@
             {
                "drilldown" : "Abigail",
                "name" : "38: Abigail",
-               "y" : 686
+               "y" : 690
             },
             {
                "drilldown" : "Bruce Gray",
@@ -1057,7 +1057,7 @@
       }
    ],
    "subtitle" : {
-      "text" : "Click the columns to drilldown the score breakdown. Last updated at 2026-12-14 06:09:08 GMT"
+      "text" : "Click the columns to drilldown the score breakdown. Last updated at 2026-12-21 04:40:26 GMT"
    },
    "title" : {
       "text" : "Team Leaders (TOP 50)"
