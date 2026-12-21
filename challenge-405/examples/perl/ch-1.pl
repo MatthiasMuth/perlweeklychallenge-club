@@ -27,7 +27,7 @@ my @tests = (
     [ "Example 1", ["ab", "acb"], T ],
     [ "Example 2", ["1203", "1213"], T ],
     [ "Example 3", ["a", ""], T ],
-    [ "Example 4", ["cab"], F ],
+    [ "Example 4", ["cab", "ad"], F ],
     [ "Example 5", ["abc", "abc"], F ],
 );
 
