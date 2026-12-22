@@ -22,6 +22,7 @@ our @EXPORT = qw(
     %debug dprint dsay
     done_testing
     pp carp croak
+    pp_quoted
 );
 
 use Data::Dump qw( pp );
@@ -315,30 +316,30 @@ sub read_task( $fd_or_filename, $wanted_task = undef ) {
     return $task_title, $task_text;
 }
 
+# These regular expressions are used for extracting input or output
+# test data.
+my $var_name      = qr/ [\@\$]\w+ /x;
+my $q_string      = qr/ ' (?: [^'\\]++  | \\. )* ' /x;
+my $qq_string     = qr/ " (?: [^"\\]++  | \\. )* " /x;
+my $qw_string     = qr/ qw\( (?: [^\\\)]++ | \\. )* \) /x;
+my $number        = qr/ (?<![\w.]) [+-]?\d+(?:\.\d+)? (?![\w.]) /x;
+my $literal       = qr/ $qq_string | $q_string | $qw_string
+                        | $number | undef /x;
+my $bracketed     = qr/ \[ [^\[]*? \] /xs;
+my $parenthesized = qr/ \( [^\[]*? \) /xs;
+my $entry         = qr/ $literal | $bracketed | $parenthesized /x;
+my $list          = qr/ $entry (?: \s*,\s* $entry )* \s*,? /xs;
+
+# The combination of what we expect as input or output data.
+# Capture unparenthesized lists for special handling.
+my $data_re = qr/ (?<lit>      $literal )
+                | (?<br_list>     \[ \s* (?:$list)? \s* \] )
+                | (?<par_list>    \( \s* (?:$list)? \s* \) )
+                | (?<no_paren> $list ) /x;
+
 sub extract_tests( $task_text ) {
     local $d_area = "tests";
     %debug and dsay "extract_tests( ", pp( $task_text ), " )";
-
-    # These regular expressions are used for extracting input or output
-    # test data.
-    my $var_name      = qr/ [\@\$]\w+ /x;
-    my $q_string      = qr/ ' (?: [^'\\]++  | \\. )* ' /x;
-    my $qq_string     = qr/ " (?: [^"\\]++  | \\. )* " /x;
-    my $qw_string     = qr/ qw\( (?: [^\\\)]++ | \\. )* \) /x;
-    my $number        = qr/ (?<![\w.]) [+-]?\d+(?:\.\d+)? (?![\w.]) /x;
-    my $literal       = qr/ $qq_string | $q_string | $qw_string
-                            | $number | undef /x;
-    my $bracketed     = qr/ \[ [^\[]*? \] /xs;
-    my $parenthesized = qr/ \( [^\[]*? \) /xs;
-    my $entry         = qr/ $literal | $bracketed | $parenthesized /x;
-    my $list          = qr/ $entry (?: \s*,\s* $entry )* \s*,? /xs;
-
-    # The combination of what we expect as input or output data.
-    # Capture unparenthesized lists for special handling.
-    my $data_re = qr/ (?<lit>      $literal )
-                    | (?<br_list>     \[ \s* (?:$list)? \s* \] )
-                    | (?<par_list>    \( \s* (?:$list)? \s* \) )
-                    | (?<no_paren> $list ) /x;
 
     my @tests;
     my %messages_given;
@@ -552,5 +553,43 @@ sub extract_tests( $task_text ) {
     %debug and dsay " all tests: ", pp @tests; 
     return @tests;
 }
+
+use Data::Dump::Filtered qw( dump_filtered );
+
+sub extract_literals( @data ) {
+    return map /$literal/g, @data;
+}
+
+sub pp_quoted( $obj, $source //= "" ) {
+    local $d_area = "quoted";
+    %debug and dsay "pp_quoted( ", pp( $obj ), ", ", pp( $source ), " )";
+
+    # Enumerate all literals, and tag them with their representation type.
+    my @quote_types;
+    for ( extract_literals( ref $source eq "ARRAY" ? $source->@* : $source ) ) {
+        m/(?<q>   ' ) (?: [^'\\]*+  | \\. )* '
+        | (?<q> " ) (?: [^"\\]*+  | \\. )* "
+        | (?<q>   ) [+-]?\d+(?:\.\d+)? /x;
+        push @quote_types, $+{q};
+    }
+    %debug and dsay "    quote types: ", pp @quote_types;
+
+    my $i = 0;
+    my $filter = sub ( $ctx, $obj ) {
+        if ( $ctx->is_scalar ) {
+            my $quote = $quote_types[ $i++ ];
+            %debug and dsay "    filter: <$$obj> quote <$quote>";
+            %debug and dsay "        returning $quote$$obj$quote";
+            return { dump => "$quote$$obj$quote" };
+        }
+        # %debug and dsay "    unfiltered: ", pp $obj;
+        return undef;
+    };
+
+    my $result = dump_filtered( $obj, $filter );
+    %debug and dsay "pp_quoted returns '$result'";
+    return $result;
+}
+
 
 1;

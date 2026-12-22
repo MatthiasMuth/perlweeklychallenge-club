@@ -67,7 +67,8 @@ sub get_options() {
 
     $do_tests //= ! $do_benchmark;
 
-    dsay ":options", "tests_to_run_patterns: ", pp @tests_to_run_patterns
+    %debug and dsay ":options",
+        "tests_to_run_patterns: ", pp @tests_to_run_patterns
         if @tests_to_run_patterns;
 
     $done = 1;
@@ -150,6 +151,7 @@ sub run_tests( $sub_base_name = undef, @tests ) {
             if @sub_names > 1;
         for ( @tests ) {
             my ( $test, $input, $expected ) = $_->@*;
+            %debug and dsay pp( $test, $input, $expected );
             my $descr = $test;
             if ( HAS_DATA_DUMP ) {
                 $descr .= " $sub"
@@ -157,7 +159,12 @@ sub run_tests( $sub_base_name = undef, @tests ) {
                         . ( pp( ref $input ? $input->@* : $input)
                             =~ s/^\((.*?)\)$/$1/r ) . " )"
                     . "\n    "
-                    . "=> " . pp( ref $expected ? $expected->@* : $expected )
+                    . "=> "
+                    . ( ref $expected eq "ARRAY"
+                            ? pp $expected->@* :
+                        ref $expected
+                            ? lc $expected->name
+                            : pp $expected )
                     if HAS_DATA_DUMP && substr( $descr, -1, 1 ) eq ":";
                 $descr =~ s/\n   (?= =>)//
                     if length( $descr ) - length( "\n   " ) <= $term_size - 8;
@@ -194,7 +201,7 @@ sub run_tests( $sub_base_name = undef, @tests ) {
 
 sub load_json_data() {
     # Load the JSON module only when needed.
-    dsay "load_json_data";
+    %debug and dsay "load_json_data";
     require JSON::PP;
     JSON::PP->import( 'decode_json' );
     require File::Basename;
