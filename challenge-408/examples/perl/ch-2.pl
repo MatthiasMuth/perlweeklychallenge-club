@@ -28,7 +28,7 @@ my @tests = (
     [ "Example 2", "aabb", "aabb" ],
     [ "Example 3", "aaa", "aa" ],
     [ "Example 4", "bbbbbbb", "bb" ],
-    [ "Example 5", "chaaalenge", "chaallenge" ],
+    [ "Example 5", "chaaallenge", "chaallenge" ],
 );
 
 is fancy_string( $_->[1] ), $_->[2], $_->[0]
