@@ -12,10 +12,8 @@ use v5.36;
 
 sub substring_counter( $str ) {
     my $count = 0;
-    while ( $str =~ /(.)\g-1*/g ) {
-        my $n = length( $& );
-        $count += $n * ( $n + 1 ) / 2;
-    }
+    $count += length( $& ) * ( length( $& ) + 1 ) / 2
+        while $str =~ /(.)\g-1*/g;
     return $count;
 }
 
@@ -28,6 +26,9 @@ my @tests = (
     [ "Example 3", "xxyyxx", 9 ],
     [ "Example 4", "bbbabbb", 13 ],
     [ "Example 5", "m", 1 ],
+    [ "Own Test 1",
+        join( "", map { $_ x ( ord( $_ ) - ord( 'a' ) + 1 ) } "a".."z" ),
+        3276 ],
 );
 
 run( "substring_counter", \@tests );

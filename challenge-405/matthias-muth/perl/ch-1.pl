@@ -11,9 +11,8 @@
 use v5.36;
 
 sub single_character_delta( $source, $target ) {
-
-    # If the lengths of source and target string differ by 1,
-    # there's exactly one character added or deleted.
+    # Check for addition or deletion of exactly one character.
+    # The lengths of source and target string must differ by 1.
     # An added character can be anywhere before, between or after
     # the existing characters. Example: /^.?a.?b.?c.?d.?$/.
     # A deleted character must be one of the existing characters
@@ -26,13 +25,12 @@ sub single_character_delta( $source, $target ) {
         return $target =~ /^$re$/;
     }
 
-    # No addition or deletion, so exactly one character must have changed.
-    # Source and target string need to be of the same length.
+    # Check for a change of exactly one character.
+    # Source and target string must have the same length.
     # After a string XOR of source and target, the count of non-zero
     # characters has to be exactly 1.
     return length( $source ) == length( $target )
-        && ( my $xor = $source ^. $target ) =~ tr/\0//cd == 1;
-
+        && length( ( $source ^. $target ) =~ tr/\0//dr ) == 1;
 }
 
 use lib qw( . ../../../lib );
