@@ -8,7 +8,25 @@
             "data" : [
                [
                   "Perl",
-                  34
+                  33
+               ],
+               [
+                  "Raku",
+                  23
+               ],
+               [
+                  "Blog",
+                  11
+               ]
+            ],
+            "id" : "405",
+            "name" : "405"
+         },
+         {
+            "data" : [
+               [
+                  "Perl",
+                  39
                ],
                [
                   "Raku",
@@ -16,7 +34,7 @@
                ],
                [
                   "Blog",
-                  9
+                  11
                ]
             ],
             "id" : "404",
@@ -923,9 +941,14 @@
          "colorByPoint" : "true",
          "data" : [
             {
+               "drilldown" : "405",
+               "name" : "405",
+               "y" : 67
+            },
+            {
                "drilldown" : "404",
                "name" : "404",
-               "y" : 67
+               "y" : 74
             },
             {
                "drilldown" : "403",
@@ -1177,7 +1200,7 @@
       }
    ],
    "subtitle" : {
-      "text" : "Click the columns to drilldown the language breakdown. Last updated at 2026-12-21 04:40:26 GMT"
+      "text" : "Click the columns to drilldown the language breakdown. Last updated at 2026-12-28 02:45:14 GMT"
    },
    "title" : {
       "text" : "The Weekly Challenge Language"
